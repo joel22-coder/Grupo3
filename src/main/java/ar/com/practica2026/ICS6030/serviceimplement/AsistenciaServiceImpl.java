@@ -1,6 +1,7 @@
 package ar.com.practica2026.ICS6030.serviceimplement;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -20,16 +21,20 @@ public class AsistenciaServiceImpl implements asistenciaservice{
 
     @Override
     public List<Asistencia> listarTodas() {
-        return asistenciaRepository.findAllByOrderByFechaDesc();
+        return asistenciaRepository.findByOrderByFechaDesc();
     }
 
     @Override
     public Asistencia buscarPorId(Long id) {
-        return asistenciaRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Asistencia no encontrada: " + id));
-    }
 
+        Optional<Asistencia> asistencia = asistenciaRepository.findById(id);
+
+        if (asistencia.isEmpty()) {
+            throw new IllegalArgumentException("Asistencia no encontrada: " + id);
+        }
+
+        return asistencia.get();
+    }
     @Override
     public Asistencia guardar(Asistencia asistencia) {
         return asistenciaRepository.save(asistencia);
