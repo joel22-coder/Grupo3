@@ -51,14 +51,15 @@ public class HorarioController {
 
 	@PostMapping("/guardar")
 	public String guardar(Horario horario, Model model) {
-		// Regla del diccionario: hora_fin debe ser posterior a hora_inicio
-		if (!horario.getHoraFin().isAfter(horario.getHoraInicio())) {
-			model.addAttribute("error", "La hora de fin debe ser posterior a la hora de inicio.");
+		String error = horarioService.guardar(horario);
+
+		if (error != null) {
+			model.addAttribute("error", error);
 			model.addAttribute("materias", materiaService.listarTodas());
 			model.addAttribute("docentes", docenteService.listarActivos());
 			return "horarios/formHorario";
 		}
-		horarioService.guardar(horario);
+
 		return "redirect:/horarios";
 	}
 

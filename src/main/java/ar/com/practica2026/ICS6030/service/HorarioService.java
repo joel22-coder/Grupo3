@@ -15,7 +15,7 @@ public interface HorarioService {
 
 	Horario buscarPorId(Long id);
 
-	void guardar(Horario horario);
+	String guardar(Horario horario);
 
 	void eliminar(Long id);
 }

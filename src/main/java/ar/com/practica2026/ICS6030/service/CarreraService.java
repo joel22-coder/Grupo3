@@ -12,6 +12,6 @@ public interface CarreraService {
 
 	void guardar(Carrera carrera);
 
-	void eliminar(Long id);
+	String eliminar(Long id);
 
 }

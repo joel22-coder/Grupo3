@@ -3,6 +3,7 @@ package ar.com.practica2026.ICS6030.serviceimplement;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import ar.com.practica2026.ICS6030.entity.Horario;
 import ar.com.practica2026.ICS6030.entity.Materia;
@@ -39,8 +40,18 @@ public class HorarioServiceImpl implements HorarioService {
 	}
 
 	@Override
-	public void guardar(Horario horario) {
+	@Transactional
+	public String guardar(Horario horario) {
+		if (horario.getHoraInicio() == null || horario.getHoraFin() == null) {
+			return "Debe completar la hora de inicio y la hora de fin.";
+		}
+
+		if (!horario.getHoraFin().isAfter(horario.getHoraInicio())) {
+			return "La hora de fin debe ser posterior a la hora de inicio.";
+		}
+
 		horarioRepository.save(horario);
+		return null;
 	}
 
 	@Override

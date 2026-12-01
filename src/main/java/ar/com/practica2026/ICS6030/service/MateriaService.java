@@ -15,5 +15,5 @@ public interface MateriaService {
 
 	void guardar(Materia materia);
 
-	void eliminar(Long id);
+	String eliminar(Long id);
 }
