@@ -12,10 +12,10 @@ import ar.com.practica2026.ICS6030.entity.Asistencia;
 public interface AsistenciaRepository extends JpaRepository<Asistencia, Long> {
 
 	  // busca todas las asistencias y las ordena por fecha
-    List<Asistencia> findAllByOrderByFechaDesc();
+	List<Asistencia> findByOrderByFechaDesc();
     //verifica si un docente ya tiene una asistencia registrada en una fecha determinada.
-    boolean existsByDocenteIdDocenteAndFecha(
-            Long idDocente, LocalDate fecha);
+	boolean existsByDocenteIdDocenteAndFecha(
+	        Long idDocente, LocalDate fecha);
 
    
     
