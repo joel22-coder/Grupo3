@@ -76,15 +76,14 @@ public class PlanEstudioController {
 
 	@PostMapping("/eliminar/{id}")
 	public String eliminar(@PathVariable("id") Long id, Model model) {
-		PlanEstudio plan = planEstudioService.buscarPorId(id);
-		List<Materia> materias = materiaService.listarPorPlan(plan);
-		if (!horarioService.listarPorMaterias(materias).isEmpty()) {
-			model.addAttribute("error", "No se puede eliminar el plan " + plan.getNombre()
-					+ " porque tiene materias con horarios cargados.");
+		String error = planEstudioService.eliminar(id);
+
+		if (error != null) {
+			model.addAttribute("error", error);
 			model.addAttribute("planes", planEstudioService.listarTodos());
 			return "planes/listPlanes";
 		}
-		planEstudioService.eliminar(id);
+
 		return "redirect:/planes";
 	}
 

@@ -12,5 +12,5 @@ public interface PlanEstudioService {
 
 	void guardar(PlanEstudio planEstudio);
 
-	void eliminar(Long id);
+	String eliminar(Long id);
 }
